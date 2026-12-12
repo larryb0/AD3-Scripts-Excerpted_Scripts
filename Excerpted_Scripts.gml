@@ -14,3 +14,49 @@ function collision (target) {
 		scale_change_rate = RATE.STOP;
 	}	
 }
+
+function leave_shop () {
+	if (x = oColl_Shop_Exit.x and y = oColl_Shop_Exit.y) {
+		hsp = RATE.STOP;
+		instance_destroy();
+	}
+	else {
+		hsp = RATE.DEFAULT;
+	}
+}
+
+function stop_and_checkout () {
+	if (place_meeting(x + hsp, y, oShopkeep)) {
+		hsp = RATE.STOP;
+		previous_state = "CHECKOUT";
+		state_switch(state_delay);
+	}
+	else {
+		hsp = -RATE.DEFAULT;
+	}	
+}
+
+function move_to(objectid, function_on_arrival) {
+	switch (sign(objectid.y - y)) {
+		case 1 :
+			vsp = RATE.DEFAULT;
+		break;
+		
+		case -1 :
+			vsp = -RATE.DEFAULT;
+		break;
+		
+		case 0 :
+			vsp = RATE.STOP;
+			script_execute(function_on_arrival);
+			//if (place_meeting(x + hsp, y, oShopkeep)) {
+			//	hsp = RATE.STOP;
+			//	previous_state = "CHECKOUT";
+			//	state_switch(state_idle);
+			//}
+			//else {
+			//	hsp = -RATE.DEFAULT;
+			//}
+		break;
+	}
+}
