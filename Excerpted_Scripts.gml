@@ -49,14 +49,6 @@ function move_to(objectid, function_on_arrival) {
 		case 0 :
 			vsp = RATE.STOP;
 			script_execute(function_on_arrival);
-			//if (place_meeting(x + hsp, y, oShopkeep)) {
-			//	hsp = RATE.STOP;
-			//	previous_state = "CHECKOUT";
-			//	state_switch(state_idle);
-			//}
-			//else {
-			//	hsp = -RATE.DEFAULT;
-			//}
 		break;
 	}
 }
