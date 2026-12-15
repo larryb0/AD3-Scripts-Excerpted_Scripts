@@ -22,6 +22,8 @@ function leave_shop () {
 	}
 	else {
 		hsp = RATE.DEFAULT;
+		sprite_index = sSkeleton_Right_1;
+		image_speed = RATE.DEFAULT;
 	}
 }
 
@@ -33,6 +35,8 @@ function stop_and_checkout () {
 	}
 	else {
 		hsp = -RATE.DEFAULT;
+		sprite_index = sSkeleton_Left_1;
+		image_speed = RATE.DEFAULT;
 	}	
 }
 
@@ -40,14 +44,20 @@ function move_to(objectid, function_on_arrival) {
 	switch (sign(objectid.y - y)) {
 		case 1 :
 			vsp = RATE.DEFAULT;
+			sprite_index = sSkeleton_Down_1;
+			image_speed = RATE.DEFAULT;
 		break;
 		
 		case -1 :
 			vsp = -RATE.DEFAULT;
+			sprite_index = sSkeleton_Up_1
+			image_speed = RATE.DEFAULT;
 		break;
 		
 		case 0 :
 			vsp = RATE.STOP;
+			sprite_index = sSkeleton_Down_1;
+			image_speed = RATE.STOP;
 			script_execute(function_on_arrival);
 		break;
 	}
