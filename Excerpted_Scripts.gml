@@ -40,7 +40,7 @@ function stop_and_checkout () {
 	}	
 }
 
-function move_to(objectid, function_on_arrival) {
+function move_to(objectid, function_on_arrival, variant = false) {
 	switch (sign(objectid.y - y)) {
 		case 1 :
 			vsp = RATE.DEFAULT;
@@ -52,6 +52,21 @@ function move_to(objectid, function_on_arrival) {
 			vsp = -RATE.DEFAULT;
 			sprite_index = sSkeleton_Up_1
 			image_speed = RATE.DEFAULT;
+			if (variant) {
+				switch (sign(objectid.x - x)) {
+					case -1 :
+						hsp = -RATE.DEFAULT;
+					break;
+					
+					case 1 :
+						hsp = RATE.DEFAULT;
+					break;
+					
+					case 0 :
+						hsp = RATE.STOP;
+					break;
+				}
+			}
 		break;
 		
 		case 0 :
