@@ -104,3 +104,7 @@ function moveto_y(objectid, function_on_arrival, shopping_variant = false) {
 		break;
 	}
 }
+
+function display_text (target_string) {
+	draw_text_ext(x - sprite_dimensions.half_width + textbox.dimension_variables.x_offset,y - sprite_dimensions.half_height + textbox.dimension_variables.y_offset,target_string,textbox.dimension_variables.line_separation,x + sprite_dimensions.half_width - textbox.dimension_variables.x_offset);
+}
